@@ -3,7 +3,7 @@ $put = function (string $t, array $d) { $p = $GLOBALS['__seed'];
   $p->prepare("INSERT INTO $t (" . implode(',', array_keys($d)) . ') VALUES (' . implode(',', array_fill(0, count($d), '?')) . ')')->execute(array_values($d)); };
 foreach ([
   'brand' => 'NexGrowUp', 'legal_name' => '', 'sebi_no' => '', 'bse_no' => '', 'cin' => '', 'gstin' => '',
-  'phone' => '+91 90711 46464', 'whatsapp' => '', 'email' => '', 'compliance_name' => '', 'compliance_email' => '',
+  'phone' => '+91 90711 46464', 'whatsapp' => '+91 90711 46464', 'email' => 'info@nexgrowup.in', 'compliance_name' => '', 'compliance_email' => '',
   'address' => '',
   'hours' => 'Monday to Saturday, 9:00 AM to 5:00 PM', 'instagram' => '', 'youtube' => '', 'linkedin' => '',
   'bank_details' => '', 'holidays' => '2026-12-25', 'site_live' => '0'] as $k => $v) $put('settings', ['k' => $k, 'v' => $v]);
