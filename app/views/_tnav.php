@@ -1,0 +1,1 @@
+<nav class="tabs" aria-label="Tools"><?php foreach (['heatmap'=>'Heat map','option-chain'=>'Option chain','scanners'=>'Screeners','strategy-builder'=>'Strategy builder','portfolio-health'=>'Portfolio check','calculators'=>'Calculators'] as $k => $v): ?><a href="<?= url("tools/$k") ?>" <?= $k === $tool ? 'aria-current="page"' : '' ?>><?= $v ?></a><?php endforeach ?></nav>

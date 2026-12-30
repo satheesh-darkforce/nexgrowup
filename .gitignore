@@ -1,0 +1,9 @@
+# Created by the site at run time: database, admin setup key, cached prices. Never commit these.
+/storage/*
+!/storage/.htaccess
+
+.env
+*.log
+.DS_Store
+Thumbs.db
+.vscode/

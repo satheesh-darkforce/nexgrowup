@@ -1,0 +1,13 @@
+/* YOUR BRAND BOOK GOES HERE. Every page, button and animation reads these colours. */
+:root{
+  --ink:#160f20;    /* darkest background, and main text on white */
+  --deep:#21172e;   /* dark panels */
+  --plum:#33244a;   /* lighter dark panels */
+  --lilac:#c8b5ff;  /* main accent: buttons, highlights */
+  --violet:#7b57f0; /* accent on white: icons, bars */
+  --mist:#f3f0f8;   /* pale section background */
+  --paper:#fff;
+  --line:#ddd5ea;   /* borders */
+  --soft:#5f5570;   /* secondary text */
+  --up:#12805a; --down:#c23a2b; --up-d:#5fe0ad; --down-d:#ff8f7d; /* gain and loss */
+}

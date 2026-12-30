@@ -1,0 +1,2 @@
+<?php ph('Trading calculators', 'Size the trade, check the reward and see the real cost.', 'calc') ?>
+<section class="band"><div class="in"><?php require '_tnav.php' ?><div class="tabs" id="ct" role="group" aria-label="Calculators"></div><div class="g2" style="gap:30px;align-items:start"><form class="panel form" id="cfm"></form><div class="panel" id="cr" aria-live="polite"></div></div></div></section><script src="<?= asset('tools.js') ?>" defer></script>

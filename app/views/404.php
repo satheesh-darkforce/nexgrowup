@@ -1,0 +1,1 @@
+<?php ph('This page does not exist', 'The link may be old. Try the home page or the menu.', 'scan') ?><section class="band"><div class="in"><a class="btn" href="<?= url() ?>">Go to the home page</a></div></section>
