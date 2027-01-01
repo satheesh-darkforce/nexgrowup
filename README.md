@@ -22,6 +22,12 @@ The site will not take payments or show public recommendations until a company n
 - The yearly fee check uses this client's paid orders plus the family fees they declare.
 - Refunds are made in Razorpay or your bank, then the order is marked refunded.
 
+## Reservations in Google Sheets
+When a visitor clicks Reserve, they leave a name and mobile number on one form. No account or login code is needed. The details and the plan are saved in Admin, Leads, and sent to a Google Sheet. Once the site is live the button becomes Pay now, which needs an account.
+1. Paste docs/google-sheet.gs into the sheet's Apps Script and deploy it as a web app (steps are at the top of the file).
+2. Save the web app URL in Admin, Site settings, "Google Sheet link". Do not put it in the code, because the repository is public.
+Admin, Overview shows when the last row was sent, or why it failed.
+
 ## Brand
 All colours are in assets/brand.css, six-digit hex only. The animations read them too. The logo is mark() in app/views/_bits.php and assets/favicon.svg.
 

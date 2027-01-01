@@ -17,11 +17,11 @@ $$('[data-filter]').forEach(b => b.onclick = () => { $$('[data-filter]').forEach
 /* plan finder */
 const qz = $('#finder');
 qz?.addEventListener('input', () => { const v = n => qz.elements[n].value, cap = +v('cap'), seg = v('seg'), risk = v('risk'), out = $('#found');
-  let s = seg === 'cash' || risk === 'low' ? 'cash' : cap >= 500000 && seg === 'all' ? 'hni' : cap >= 120000 && seg === 'all' ? 'premium' : { index: 'index-option', sensex: 'sensex', stock: 'stock-option', all: 'cash' }[seg];
+  let s = seg === 'cash' || risk === 'low' ? 'cash' : cap >= 500000 && seg === 'all' ? 'hni' : cap >= 120000 && seg === 'all' ? 'premium' : { nifty: 'nifty', commodity: 'commodities', index: 'index-option', sensex: 'sensex', stock: 'stock-option', all: 'cash' }[seg];
   const P = JSON.parse(qz.dataset.plans); const p = P[s]; if (!p) return;
   out.replaceChildren(); const h = document.createElement('h3'), t = document.createElement('p'), a = document.createElement('a');
-  if (cap < 30000) { h.textContent = 'Start with the free tools'; t.textContent = 'Every plan suggests at least ₹30,000 of trading capital. Learn with the free tools and updates first.'; a.href = qz.dataset.tools; a.textContent = 'Open free tools'; }
-  else { h.textContent = p.name; t.textContent = p.segment + '. Suggested capital ' + p.cap + '.' + (risk === 'low' && seg !== 'cash' ? ' F&O can lose money quickly, so cash research suits a low risk choice better.' : ''); a.href = p.url; a.textContent = 'See this plan'; }
+  if (cap < 30000) { h.textContent = 'Start with the free tools'; t.textContent = 'Our plans suggest at least ₹30,000 of trading capital. Learn with the free tools and updates first.'; a.href = qz.dataset.tools; a.textContent = 'Open free tools'; }
+  else { h.textContent = p.name; t.textContent = p.segment + '. Fee ' + p.fee + ' + 18% GST.' + (p.cap ? ' Suggested capital ' + p.cap + '.' : '') + (risk === 'low' && seg !== 'cash' ? ' F&O can lose money quickly, so cash research suits a low risk choice better.' : ''); a.href = p.url; a.textContent = 'See this plan'; }
   a.className = 'btn'; out.append(h, t, a); });
 /* chat */
 const chat = $('.chat'), openChat = () => { chat.hidden = !chat.hidden; if (!chat.hidden) $('button', chat).focus(); };

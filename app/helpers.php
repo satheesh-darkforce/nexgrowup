@@ -4,10 +4,12 @@ function e($s): string { return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8
 function base(): string { return rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/'); }
 function url(string $p = ''): string { return base() . '/' . ltrim($p, '/'); }
 function asset(string $f): string { return url('assets/' . $f) . '?v=' . @filemtime(__DIR__ . '/../assets/' . $f); }
-function go(string $p): never { header('Location: ' . url($p), true, 303); exit; }
+function go(string $p): never { header('Location: ' . url($p), true, 303); run_later(); exit; }
 function s(string $k): string { static $a; if ($a === null || !empty($GLOBALS['__settings_dirty'])) { $a = array_column(rows('SELECT k,v FROM settings'), 'v', 'k'); $GLOBALS['__settings_dirty'] = false; } return (string) ($a[$k] ?? ''); }
 /** The site sells research only when a SEBI number is saved AND an admin switches it live. */
 function is_live(): bool { return s('sebi_no') !== '' && s('legal_name') !== '' && s('site_live') === '1'; }
+/** Real price and a live site. Until then the plan can only be reserved. */
+function on_sale(array $p): bool { return is_live() && !$p['price_sample']; }
 function note(string $t): void { if (!is_live()) echo '<p class="setup"><b>Before launch:</b> ' . e($t) . '</p>'; }
 function inr($n): string {
   $neg = $n < 0; $x = (string) abs((int) round((float) $n));
@@ -36,6 +38,8 @@ function validity(array $p, bool $total = false): string {
   $m = (int) $p['months']; $f = max(0, min($m - 1, (int) $p['free_months'])); $w = fn($n) => $n . ($n === 1 ? ' month' : ' months');
   return !$f ? $w($m) : ($total ? $w($m) . ' (' . ($m - $f) . " paid + $f free)" : $w($m - $f) . ' + ' . $w($f) . ' free');
 }
+/** Suggested capital, or a fallback when none has been set for the plan. */
+function cap_text(array $p, string $to = ' – '): string { return (int) $p['cap_max'] ? inr($p['cap_min']) . $to . inr($p['cap_max']) : 'Ask our desk'; }
 function plan(string $slug): ?array { return row('SELECT * FROM plans WHERE slug=?', [$slug]); }
 function lines(string $t): array { return array_values(array_filter(array_map('trim', preg_split('/\R/', $t)))); }
 function md(string $t): string { $o = ''; foreach (preg_split('/\R{2,}/', trim($t)) as $b) $o .= str_starts_with($b, '## ') ? '<h2>' . e(substr($b, 3)) . '</h2>' : '<p>' . nl2br(e($b)) . '</p>'; return $o; }

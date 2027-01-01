@@ -20,10 +20,10 @@ return [
   ['Step 3: SMART ODR', 'If it is still unresolved, you can start online dispute resolution at https://smartodr.in.'],
  ]],
  'privacy-policy' => ['Privacy policy', 'What we collect, why, and how to have it removed.', [
-  ['What we collect', "Your name, mobile number and email when you fill in a form or create an account.\nOrder and invoice records when you subscribe.\nMessages you send through chat or the help form."],
+  ['What we collect', "Your name, mobile number and email when you fill in a form or create an account, and the plan you chose to reserve.\nOrder and invoice records when you subscribe.\nMessages you send through chat or the help form."],
   ['What stays on your device', 'The holdings file you open in the portfolio health check is read in your browser. It is not uploaded to us.'],
   ['How we use it', 'To answer you, provide the service, send updates you agreed to, issue invoices and meet legal record-keeping duties.'],
-  ['Sharing', 'We share only what is needed with payment, e-sign, KYC and messaging providers, or where the law requires it. We do not sell personal information.'],
+  ['Sharing', 'We share only what is needed with payment, e-sign, KYC, messaging and online spreadsheet (Google Sheets) providers, or where the law requires it. We do not sell personal information.'],
   ['Your choices', 'You can ask for a copy, a correction or deletion, and withdraw consent to messages at any time. Some records must be kept for the period the law requires.'],
  ]],
  'refund-policy' => ['Refund policy', 'If the service ends early, you get back the fee for the time you did not use.', [
