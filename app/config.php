@@ -13,5 +13,8 @@ return [
   // Live prices: 'yahoo' (unofficial, for preview and testing) or '' to switch off.
   // A licensed vendor's storage/market.json always takes priority. See README.md.
   'live_feed' => 'yahoo',
+  // Extra sections in /nguadmin besides Plan cards, Site settings and Login details.
+  // Available: overview, calls, posts, events, sharks, team, complaints, leads, orders, users
+  'admin_sections' => [],
   'timezone'  => 'Asia/Kolkata',
 ];

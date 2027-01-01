@@ -1,6 +1,6 @@
 <?php
-if (PHP_SAPI === 'cli-server') { $f = realpath(__DIR__ . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)); if ($f && str_starts_with($f, __DIR__ . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR) && is_file($f)) return false; $_SERVER['SCRIPT_NAME'] = '/index.php'; }
-require __DIR__ . '/app/helpers.php'; require __DIR__ . '/app/db.php'; require __DIR__ . '/app/market.php'; require __DIR__ . '/app/live.php'; require __DIR__ . '/app/admin.php'; require __DIR__ . '/app/sheet.php';
+if (PHP_SAPI === 'cli-server') { $f = realpath(__DIR__ . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)); if ($f && is_file($f) && (str_starts_with($f, __DIR__ . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR) || preg_match('~[\\\\/]uploads[\\\\/][a-f0-9]{20}\.webp$~', $f))) return false; $_SERVER['SCRIPT_NAME'] = '/index.php'; }
+require __DIR__ . '/app/helpers.php'; require __DIR__ . '/app/db.php'; require __DIR__ . '/app/market.php'; require __DIR__ . '/app/live.php'; require __DIR__ . '/app/admin.php'; require __DIR__ . '/app/sheet.php'; require __DIR__ . '/app/cms.php'; require __DIR__ . '/app/cms-posts.php'; require __DIR__ . '/app/rich.php';
 date_default_timezone_set(cfg()['timezone']);
 ini_set('display_errors', '0');
 header('X-Frame-Options: SAMEORIGIN'); header('X-Content-Type-Options: nosniff'); header('Referrer-Policy: strict-origin-when-cross-origin');
@@ -15,7 +15,7 @@ $post = $_SERVER['REQUEST_METHOD'] === 'POST';
 if ($post) check_csrf();
 $seg = explode('/', $path);
 
-if ($seg[0] === 'admin') admin($seg, $post);
+if ($seg[0] === 'nguadmin') admin($seg, $post);
 
 /* ---------- form actions ---------- */
 if ($post) switch ($path) {
@@ -98,7 +98,7 @@ switch (true) {
   case $path === 'stock-market': view('stock-market', ['title' => 'Stock market overview']);
   case in_array($path, ['shark-stocks','results','ipo','intraday-stocks','stocks-to-buy-today'], true): view('markets', ['title' => ['shark-stocks'=>'Shark stocks','results'=>'Company results','ipo'=>'IPO calendar','intraday-stocks'=>'Intraday stocks','stocks-to-buy-today'=>'Stocks to buy today'][$path], 'page' => $path]);
   case in_array($path, ['market-updates','blogs','web-stories','news'], true): view('posts', ['title' => ['market-updates'=>'Market updates','blogs'=>'Blog','web-stories'=>'Web stories','news'=>'Stock news'][$path], 'page' => $path]);
-  case $seg[0] === 'read' && ($x = row('SELECT * FROM posts WHERE slug=?', [$seg[1] ?? ''])): view('post', ['x' => $x, 'title' => $x['title'], 'desc' => $x['summary']]);
+  case $seg[0] === 'read' && ($x = row('SELECT * FROM posts WHERE slug=?', [$seg[1] ?? ''])) && (($up = !$x['draft'] && $x['created'] <= date('Y-m-d H:i')) || !empty($_SESSION['aid'])): view('post', ['x' => $x, 'up' => $up, 'title' => $x['title'], 'desc' => $x['summary']]);
   case $path === 'about': view('about', ['title' => 'About us']);
   case $path === 'contact': view('contact', ['title' => 'Contact us']);
   case $path === 'faqs': view('faqs', ['title' => 'Frequently asked questions']);
@@ -112,6 +112,6 @@ switch (true) {
   case $path === 'dashboard': $u = user() ?? go('client-login'); activate((int) $u['id']); view('dashboard', ['u' => $u, 'title' => 'Your dashboard']);
   case $seg[0] === 'invoice' && ($u = user()) && ($o = row("SELECT * FROM orders WHERE id=? AND user_id=? AND status='paid'", [(int) ($seg[1] ?? 0), $u['id']])): view('invoice', ['o' => $o, 'u' => $u, 'title' => 'Invoice ' . $o['invoice_no']]);
   case $path === 'sitemap.xml': header('Content-Type: application/xml'); $h = (empty($_SERVER['HTTPS']) ? 'http://' : 'https://') . $_SERVER['HTTP_HOST'];
-    echo '<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'; foreach (array_merge(['','plans','tools','charts','stock-market','market-updates','blogs','about','contact','faqs'], array_map(fn($t) => "tools/$t", $tools), array_map(fn($p) => 'plans/' . $p['slug'], plans())) as $x) echo '<url><loc>' . e($h . url($x)) . '</loc></url>'; exit('</urlset>');
+    echo '<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'; foreach (array_merge(['','plans','tools','charts','stock-market','market-updates','blogs','about','contact','faqs'], array_map(fn($t) => "tools/$t", $tools), array_map(fn($p) => 'plans/' . $p['slug'], plans()), array_map(fn($p) => 'read/' . $p['slug'], rows('SELECT slug FROM posts WHERE draft=0 AND is_sample=0 AND created<=?', [date('Y-m-d H:i')]))) as $x) echo '<url><loc>' . e($h . url($x)) . '</loc></url>'; exit('</urlset>');
   default: view('404', ['title' => 'Page not found'], 404);
 }

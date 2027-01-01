@@ -1,0 +1,10 @@
+<?php $on = count(array_filter($P, fn($p) => !$p['hidden'])); $off = count($P) - $on; $sub = $P ? count($P) . (count($P) === 1 ? ' card, ' : ' cards, ') . ($off ? "$off hidden" : 'all shown') : '';
+ob_start() ?><a class="btn g" href="<?= url('plans') ?>" target="_blank" rel="noopener" title="Open the plans page"><?= ic('out') ?><span>View page</span></a><?php if ($P): ?><a class="btn" href="<?= url('nguadmin/cards/new') ?>"><?= ic('plus') ?><span>Add card</span></a><?php endif; $acts = ob_get_clean();
+if (!$P): none('cards', 'No cards yet', 'Each card you add appears on the plans page of your website.', url('nguadmin/cards/new'), 'Add card'); else: ?>
+<div class="pad"><div class="tb tc" id="list"><div class="th" aria-hidden="true"><span></span><span></span><span>Card</span><span>Price</span><span>With GST</span><span>Validity</span><span>On website</span><span></span></div><ul>
+<?php foreach ($P as $i => $p): ?><li class="<?= $p['hidden'] ? 'off' : '' ?>" style="--i:<?= $i ?>"><span class="no"><?= $i + 1 ?></span><span class="tile"><?= art($p) ?></span>
+<div class="nm"><span class="nl"><a href="<?= url('nguadmin/cards/' . $p['id']) ?>"><?= e($p['name']) ?></a><?php if ($p['featured']): ?><i class="chip li">Featured</i><?php endif; if ($p['price_sample']): ?><i class="chip am">Sample price</i><?php endif ?></span><small><?= e($p['segment']) ?></small></div>
+<b class="num pr"><?= inr($p['price']) ?></b><span class="num gs"><?= inr($p['price'] + gst($p['price'])) ?><em> with GST</em></span><span class="va"><?= validity($p) ?></span>
+<form class="tg" method="post" action="<?= url("nguadmin/cards/{$p['id']}/show") ?>"><?= csrf() ?><button role="switch" aria-checked="<?= $p['hidden'] ? 'false' : 'true' ?>" aria-label="Show <?= e($p['name']) ?> on the website" title="<?= $p['hidden'] ? 'Hidden. Click to show' : 'Shown. Click to hide' ?>"><i></i></button></form>
+<a class="btn g ed" href="<?= url('nguadmin/cards/' . $p['id']) ?>" aria-label="Edit <?= e($p['name']) ?>"><?= ic('pen') ?>Edit</a></li>
+<?php endforeach ?></ul></div></div><?php endif ?>

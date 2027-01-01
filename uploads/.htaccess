@@ -1,0 +1,5 @@
+# Pictures only. Nothing in here may run as code.
+Options -Indexes
+<FilesMatch "\.(?!webp$)[^.]*$">
+Require all denied
+</FilesMatch>
